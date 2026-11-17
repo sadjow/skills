@@ -1,6 +1,6 @@
 ---
 name: draft-and-post-team-updates
-description: Draft a status update, pull-request announcement, review request, or summary for a team chat or tracker such as Slack, Teams, Linear, or Jira, and post it once the user approves. Use when the user asks to tell, update, or notify people about work.
+description: Draft a status update, pull-request announcement, review request, or summary for a team chat or tracker such as Slack, Teams, Linear, Jira, or Monday, and post it once the user approves. Use when the user asks to tell, update, or notify people about work, or when a task includes posting an update or comment on a tracker item.
 ---
 
 # Draft and Post Team Updates
@@ -44,12 +44,17 @@ When the readers are closer to the system than you, such as the people
 operating it, ask what they have seen or tried before proposing a step, and
 frame a disagreement as a question unless the owning source settles it.
 
-## Write for chat, not email
+## Write for chat and trackers, not email
 
 - Lead with the point: the outcome, the request, or the change in status. Leave
   out greetings, sign-offs, and a restated subject line.
-- Keep routine updates to a few lines, and move detail into a thread reply or a
-  link.
+- Keep routine updates, including tracker comments, to a few lines: the outcome
+  or current state, and the next step with its owner. Link the pull request,
+  run, or dashboard that holds the evidence instead of pasting resource names,
+  error text, or how you found it, and name an identifier only when readers
+  need it to act. Write at full length only when the user asks for detail or
+  the message is itself the record, such as a story description or an incident
+  report.
 - Keep the tone friendly and collaborative. State facts plainly without
   inflating certainty or urgency, keep each caveat in the message itself rather
   than only in your note to the user, and ask rather than demand.
