@@ -1,6 +1,6 @@
 ---
 name: review-pr-collaboratively
-description: Review a GitHub pull request locally with a human, building evidence-backed findings and explaining their impact. Use for PR assessment; post comments only with authorization.
+description: Review a GitHub pull request locally with a human, building evidence-backed findings and explaining their impact. Use when the user wants to go through the findings together or to post the comments they approve; post comments only with authorization. For a review that only reports, use review-with-specialists.
 ---
 
 # Review PR Collaboratively
@@ -51,6 +51,7 @@ Never describe an approved comment as posted. If a posting command is interrupte
 - Capture the requested behavior: local review only, draft comments, one-by-one approval, batch review, or team summary.
 - Record explicit prohibitions and later changes to them.
 - Default to review-only when posting authority is unclear.
+- When the user asks for the comments to be posted and the pull request approved without checking each one, use `$review-pr-autonomously` when it is available.
 - When the user grants standing authority for a class of comments, such as "post the valid findings on each new PR", treat it as scoped to that session and that class. Validation before posting still applies. Reconfirm it in a new session.
 - When the user also grants standing approval authority, such as "approve when every comment is non-blocking", apply the approval envelope in [references/review-lenses.md](references/review-lenses.md): approve routine changes with the brief, brief and hold on behavior changes, and never approve high-risk paths under standing authority. Change requests always need an explicit ask.
 
