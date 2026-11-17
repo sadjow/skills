@@ -22,16 +22,18 @@ Repeat `--attach` for additional media. Videos do not take alt text. Existing
 image references in the body can be rewritten to the uploaded asset by the CLI.
 Verify the returned comment and media links before reporting completion.
 
-## Organize many images
+## Organize images
 
-When a description carries more than a few images, keep it scannable and the
-images readable:
+Keep the description scannable and the images readable:
 
 - Show the current version of each changed state. Add a before version only
   when the comparison is what the reviewer must judge.
-- Group images under a heading for each audience or surface. Put each set of
-  related states in a collapsible `<details>` block whose summary names the set
-  and its count, with a blank line after `</summary>` and before `</details>`.
+- Show a few images, about three or fewer, inline so the reader sees them
+  without an extra click.
+- With more, group images under a heading for each audience or surface and put
+  each set of related states in a collapsible `<details>` block whose summary
+  names the set and its count, with a blank line after `</summary>` and before
+  `</details>`.
 - Give every image a heading that names the state, plus descriptive alt text.
 - Keep interface screenshots full width instead of in table columns, and
   capture them at twice the device scale so the full-size image stays sharp.
