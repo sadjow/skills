@@ -54,6 +54,7 @@ into your agent's skill directory. Reload the agent if needed for discovery.
 ### Reviews and communication
 
 - [review-with-specialists](skills/review-with-specialists/SKILL.md)
+- [review-pr-autonomously](skills/review-pr-autonomously/SKILL.md)
 - [review-pr-collaboratively](skills/review-pr-collaboratively/SKILL.md)
 - [leave-code-review-comments-collaboratively](skills/leave-code-review-comments-collaboratively/SKILL.md)
 - [external-code-review-prompt](skills/external-code-review-prompt/SKILL.md)
@@ -99,6 +100,7 @@ task; installing every overlapping skill is optional.
 | Reactive UI testing | `playwright-reactive-ux-testing` | `playwright-responsive-ui-testing` for the bundled viewport and capture starter kit |
 | Responsive layout testing | `playwright-responsive-ui-testing` | `playwright-reactive-ux-testing` when a failure depends on event ordering or recovery |
 | Review of a change or a document, reported in the conversation with a verdict | `review-with-specialists` | `review-pr-autonomously` to post the findings on a pull request; the subject skills each reviewer loads |
+| Pull-request review that posts its comments, follows up, and approves, or fixes the findings on your own pull request | `review-pr-autonomously` | `review-with-specialists` for the review itself; `watch-pr-until-merged` to take your own pull request to the merge |
 | Pull-request review | `review-pr-collaboratively` | `leave-code-review-comments-collaboratively` when turning findings into approved comments |
 | Commit, push, and open a pull request | `commit-push-and-open-pr` | `github-media-attachments` for screenshots or video in the description |
 | One-paragraph pull request description, by explicit invocation | `describe-pr-in-one-paragraph` | `commit-push-and-open-pr` when the pull request does not exist yet |

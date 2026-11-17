@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review PR Autonomously"
+  short_description: "Post review comments, re-review, and approve when ready"
+  default_prompt: "Use $review-pr-autonomously to review this pull request, post the comments, keep watching it, and approve it when nothing blocks."
