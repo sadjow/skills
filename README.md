@@ -67,6 +67,7 @@ into your agent's skill directory. Reload the agent if needed for discovery.
 - [watch-pr-until-merged](skills/watch-pr-until-merged/SKILL.md)
 - [draft-and-post-team-updates](skills/draft-and-post-team-updates/SKILL.md)
 - [make-wording-precise](skills/make-wording-precise/SKILL.md)
+- [communicate-as-servant-leader](skills/communicate-as-servant-leader/SKILL.md)
 - [write-standup](skills/write-standup/SKILL.md)
 - [ui-comparison-evidence](skills/ui-comparison-evidence/SKILL.md)
 - [cold-ux-review](skills/cold-ux-review/SKILL.md)
@@ -108,6 +109,7 @@ task; installing every overlapping skill is optional.
 | Watch your pull request, handle its reviews and CI, and merge it when ready | `watch-pr-until-merged` | `address-pr-review-comments` for verifying and answering each comment; `commit-push-and-open-pr` to push the fixes |
 | Status update or notification for a team channel or tracker | `draft-and-post-team-updates` | `explain-and-present` for the update's structure; `make-wording-precise` for its wording |
 | Wording that readers can take two ways, or text to shorten while it stays exact | `make-wording-precise` | `explain-and-present` when the content or its order is the problem; `draft-and-post-team-updates` to post the result |
+| Feedback, a correction, a refusal, a disagreement, recognition, or an apology that must keep both the standard and the relationship | `communicate-as-servant-leader` | `make-wording-precise` for its wording; `draft-and-post-team-updates` to post it |
 | Your stand-up from your own recent pull requests and issues | `write-standup` | `draft-and-post-team-updates` to post it; `github-team-delivery-review` for whole-team delivery |
 | Before/after UI screenshots or scrolling video | `ui-comparison-evidence` | `github-media-attachments` for uploads; `flutter-text-scaling-accessibility` for Flutter scaling checks |
 | Where a work session stands and what to do next | `next-step` | `explain-and-present` when the answer needs a longer briefing |

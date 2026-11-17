@@ -1,0 +1,4 @@
+interface:
+  display_name: "Communicate as a Servant Leader"
+  short_description: "Feedback, refusals, and hard messages that earn cooperation"
+  default_prompt: "Use $communicate-as-servant-leader to write this message so that it is honest about the hard point and respectful of the person who receives it."
