@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review With Specialists"
+  short_description: "Specialist reviewers, checked findings, and a verdict"
+  default_prompt: "Use $review-with-specialists to review this change with the most relevant specialist reviewers and tell me whether it is a good deliverable."
