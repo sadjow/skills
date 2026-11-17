@@ -23,10 +23,13 @@ who owns the work. Keep each reviewer bounded and independent.
    interface steps such as "open the filter menu".
 3. Choose lanes that do not overlap. A useful set combines persona lanes for
    the main audiences (a first-time visitor, a buyer or task performer, a
-   returning member, an operator or merchant) with two specialist lanes: a
+   returning member, an operator or merchant) with specialist lanes: a
    screen-economy lane that measures chrome versus content across viewports,
-   and an accessibility guard that checks that reducing text does not remove
-   names, labels, instructions, or state.
+   an accessibility guard that checks that reducing text does not remove
+   names, labels, instructions, or state, and a language lane when the change
+   alters wording. The language lane reads every page, message, error, and
+   announced text in the journey, rendered rather than from templates, and
+   checks it against the product's terminology and plain-language rules.
 4. Choose an environment for every state, following the rules below.
 5. Fill a [reviewer packet](references/reviewer-packet.md) for each lane and
    launch independent reviewers in parallel. Relayed final messages can arrive
@@ -58,6 +61,9 @@ who owns the work. Keep each reviewer bounded and independent.
   the helper recurses into them. Name the project's short route-specific
   secrets through its options, and keep bearer values out of URLs entirely
   when signing personas in, because tools print request URLs in error logs.
+  Before reviewers start, list the parameters on every state's URL, including
+  error and recovery redirects, and name each signed or opaque value the
+  helper's pattern does not already match.
 
 ## Review method
 
@@ -74,11 +80,15 @@ checklist does not shape what they notice.
    associate it with that effect, and see progress after acting?
 4. **Heuristic pass** against the product's principles: removable words,
    chrome versus content, the position of the first content item, ambiguity,
-   consistency, dead ends, and use of wide screens.
+   consistency, dead ends, and use of wide screens. When a journey starts in
+   an email or notification, follow it to the page it opens: the message must
+   name the same steps and the same control labels that page shows, and use
+   the same term for each concept.
 5. **Measurements** at the narrowest supported width, a common phone, a
    tablet, and a desktop width: the first content top, the share of the first
    viewport taken by chrome, the words above the first content, horizontal
-   overflow, and targets smaller than 24×24 CSS pixels.
+   overflow, targets smaller than 24×24 CSS pixels, and breakage under 200%
+   zoom and the WCAG 1.4.12 text-spacing override.
 
 Rate findings on Nielsen's severity scale: 0 not a problem, 1 cosmetic,
 2 minor, 3 major, 4 blocks the task. Keep preferences separate from defects.
@@ -124,5 +134,10 @@ explanation, intro cards, and repeated identity as candidates for removal.
   [severity ratings](https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/).
 - Limits of model reviewers:
   [AI-simulated studies](https://www.nngroup.com/articles/ai-simulations-studies/),
-  [GPT-4 heuristic evaluation](https://arxiv.org/abs/2403.13139), and the
-  simulated first-click preprint [2605.18302](https://arxiv.org/abs/2605.18302).
+  [GPT-4 heuristic evaluation](https://arxiv.org/abs/2403.13139), the
+  simulated first-click preprint [2605.18302](https://arxiv.org/abs/2605.18302),
+  and Baymard's [GPT-4 UX audit](https://baymard.com/blog/gpt-ux-audit), where
+  most unverified findings were false positives.
+- Wording: [GOV.UK writing for user interfaces](https://www.gov.uk/service-manual/design/writing-for-user-interfaces),
+  [NN/g error-message guidelines](https://www.nngroup.com/articles/error-message-guidelines/),
+  and [W3C Making Content Usable](https://www.w3.org/TR/coga-usable/).

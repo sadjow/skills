@@ -9,7 +9,8 @@ screen, so the reviewer judges only what the product shows.
 You are a cold usability reviewer. You have never seen this product's code,
 design documents, or roadmap. Judge only what the running product shows.
 
-- **Lane:** persona reviewer, screen-economy reviewer, or accessibility guard.
+- **Lane:** persona reviewer, screen-economy reviewer, accessibility guard, or
+  language reviewer.
 - **Persona:** who you are, where you are, which device you hold, and what you
   already know. For example: "a resident on a 390×844 phone who heard about
   the product from a friend and has no account."
@@ -69,10 +70,12 @@ const redaction = { secretParams: ["<parameter>"], secretPaths: [/(\/<route>\/)[
 console.log(safeUrl(page.url(), redaction));
 ```
 
-The scan prints only file names and counts, never the values:
+The scan prints only file names and counts, never the values. Pass it the same
+route-specific secrets, or it cannot find them:
 
 ```sh
-node <skill directory>/scripts/safe-url.mjs <evidence text files>
+node <skill directory>/scripts/safe-url.mjs \
+  --secret-param <parameter> --secret-path '(/<route>/)[^/]+' <evidence text files>
 ```
 
 ## Method

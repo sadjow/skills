@@ -1,5 +1,10 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import { countUnredacted, looksSecret, redactText, safeUrl } from "./safe-url.mjs";
 
 const origin = "http://localhost:4000";
@@ -57,4 +62,23 @@ test("redacts URLs inside error text and counts what remains unredacted", () => 
   assert.equal(countUnredacted(message), 1);
   assert.equal(countUnredacted(redactText(message)), 0);
   assert.match(redactText(message), /\/orders\/REDACTED/);
+});
+
+test("file scan applies the project's secret names and paths", () => {
+  const script = fileURLToPath(new URL("./safe-url.mjs", import.meta.url));
+  const evidence = join(mkdtempSync(join(tmpdir(), "safe-url-")), "evidence.txt");
+  writeFileSync(evidence, `${origin}/recover?return_context=abc\n${origin}/invites/abc/accept\n`);
+  const scan = (...flags) => {
+    const { status, stderr } = spawnSync(process.execPath, [script, ...flags, evidence], { encoding: "utf8" });
+    return { status, stderr };
+  };
+  assert.deepEqual(scan(), { status: 0, stderr: "" });
+  assert.deepEqual(scan("--secret-param", "return_context"), {
+    status: 1,
+    stderr: `${evidence}: 1 unredacted URL(s)\n`,
+  });
+  assert.deepEqual(
+    scan("--secret-param", "return_context", "--secret-path", "(/invites/)[^/]+"),
+    { status: 1, stderr: `${evidence}: 2 unredacted URL(s)\n` },
+  );
 });

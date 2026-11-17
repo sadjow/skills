@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { parseArgs } from "node:util";
 import { pathToFileURL } from "node:url";
 
 const SECRET_PARAM =
@@ -74,14 +75,33 @@ export const countUnredacted = (text, options) =>
   }).length;
 
 // Reports only file names and counts so the scan never reprints a secret.
-const scanFiles = (paths) => {
+const scanFiles = (paths, options) => {
   const leaking = paths
-    .map((path) => ({ path, count: countUnredacted(readFileSync(path, "utf8")) }))
+    .map((path) => ({ path, count: countUnredacted(readFileSync(path, "utf8"), options) }))
     .filter(({ count }) => count > 0);
   for (const { path, count } of leaking) console.error(`${path}: ${count} unredacted URL(s)`);
   process.exitCode = leaking.length > 0 ? 1 : 0;
 };
 
+const parseScanArgs = (args) => {
+  const { values, positionals } = parseArgs({
+    args,
+    allowPositionals: true,
+    options: {
+      "secret-param": { type: "string", multiple: true, default: [] },
+      "secret-path": { type: "string", multiple: true, default: [] },
+    },
+  });
+  return {
+    paths: positionals,
+    options: {
+      secretParams: values["secret-param"],
+      secretPaths: values["secret-path"].map((source) => new RegExp(source)),
+    },
+  };
+};
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  scanFiles(process.argv.slice(2));
+  const { paths, options } = parseScanArgs(process.argv.slice(2));
+  scanFiles(paths, options);
 }
