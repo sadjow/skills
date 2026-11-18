@@ -118,6 +118,7 @@ Show:
 - priority and classification outside the body;
 - path, line or range, diff side, and head SHA;
 - the exact proposed body;
+- the result for each claim from `$refute-claims-before-posting`, when that skill is available and selects this draft;
 - `post / revise / skip` choices.
 
 Do not silently polish the text after approval.

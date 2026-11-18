@@ -1,0 +1,4 @@
+interface:
+  display_name: "Refute Claims Before Posting"
+  short_description: "Have an independent agent try to disprove a draft's claims"
+  default_prompt: "Use $refute-claims-before-posting to have an independent agent try to disprove the factual claims in this draft comment before it is posted."

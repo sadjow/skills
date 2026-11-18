@@ -73,6 +73,12 @@ plausible findings that do not reproduce, so agreeing without evidence is a
 mistake. A reviewer's request that matches the project's conventions is valid
 even when it is a preference.
 
+Before you reply "Not valid" to a person, apply
+`$refute-claims-before-posting` to the reply when it is available: a separate
+agent then tries to disprove the evidence in it. Without that skill,
+reproduce the contradicting evidence with a command at the current head
+before you reply.
+
 Show the triage before changing code when the scope is analyze, or when any
 item needs a decision. Use one table row per thread with a link to it, the
 reviewer, the verdict, one line of evidence, and the planned action.

@@ -89,7 +89,10 @@ syntax shows up there as literal text.
 
 1. Show the exact draft with its target: platform, channel or item, thread, and
    mentions. When the message reports findings, list each claim beneath it
-   with its source, and mark any you did not check at its owner.
+   with its source, and mark any you did not check at its owner. When
+   `$refute-claims-before-posting` is available, apply it to a finding that
+   readers will act on and that no command reproduced, and show its result
+   with the draft.
 2. Post only after the user approves that text and target, or when they
    explicitly asked you to post without review. Any edit needs a new approval.
    When the connector can save a draft in the target app, offer that so the

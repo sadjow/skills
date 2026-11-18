@@ -110,6 +110,7 @@ Optional test or acceptance rule.
 - Avoid accusation, canned praise, excessive hedging, severity labels in the body, and references to AI unless the user requests them.
 - Request observable behavior before prescribing an implementation. Offer locking, atomic consumption, or similar mechanisms as examples when useful.
 - Before showing a draft, run the verification list in [references/review-lenses.md](references/review-lenses.md), including executing any code the comment proposes and checking the request against the PR's scope. Present only drafts that pass, and say what was run.
+- When `$refute-claims-before-posting` is available, apply it to the drafts it selects, such as a blocking one, and show its result for each claim with the draft.
 - Show the file and line, the exact proposed text, and `post / revise / skip` choices.
 - Do not present the next comment until the current one is posted or skipped when working one at a time.
 

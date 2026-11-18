@@ -226,6 +226,8 @@ to stop, or when GitHub rejects a push or a merge for lack of permission.
 - Verify a claim by reading the code at its location, reproducing a behavior
   claim with a test or a command, and checking library claims against the
   installed version's documentation.
+- Before a reply that tells a person their comment is not valid, apply
+  `$refute-claims-before-posting` to the reply when it is available.
 - Push before replying, so the commit a reply names exists on the remote.
   Reply once per thread, written as the account that posts the reply, leading
   with the outcome: "Fixed in abc1234: …" or "Kept as is because …", then one

@@ -121,7 +121,13 @@ in this conversation give you permission.
    `issue (non-blocking):`, `suggestion (non-blocking):`, `question:`, or
    `nitpick (non-blocking):`. Write as the account that posts, and mention AI
    assistance only when the user or the project wants it disclosed.
-5. Submit all comments of the round as one review, so that the author gets
+5. Apply `$refute-claims-before-posting` to the round's comments when it is
+   available: it decides which comments need an independent check, and has a
+   separate agent try to disprove their claims. Without it, read each
+   blocking comment as its text alone, and check every claim that the text
+   adds to the finding, such as the scenario, the earlier behavior, and the
+   proposed fix, against the code at the head commit.
+6. Submit all comments of the round as one review, so that the author gets
    one notification:
 
    ```bash
@@ -148,7 +154,7 @@ in this conversation give you permission.
    comments. When a round has no comment and cannot approve, post nothing.
    Keep the body to what the author acts on: the verdict, the commit, and
    what was verified.
-6. Treat the review as posted only when GitHub returns its URL. After an
+7. Treat the review as posted only when GitHub returns its URL. After an
    interrupted call, list the pull request's reviews before you retry, so
    that the review is not posted twice.
 
@@ -221,8 +227,9 @@ covered and of each question you asked.
   When the author is right, say so in one line and resolve the thread. When a
   non-blocking comment is declined, resolve the thread without arguing. When a
   blocking finding still holds, reply once with the evidence the author did
-  not address. When the author disagrees a second time, leave the thread
-  open and ask the user.
+  not address, and apply `$refute-claims-before-posting` to that reply first
+  when the skill is available. When the author disagrees a second time, leave
+  the thread open and ask the user.
 - **A question.** Answer it from evidence. Pass a question about product,
   scope, or priority to the user.
 - **Threads other people started** are theirs: do not reply in them or

@@ -152,6 +152,11 @@ The verdict is one of:
 
 Non-blocking findings do not change the verdict.
 
+Before you report "Not yet", apply `$refute-claims-before-posting` to the
+text of each blocking finding when the skill is available. A blocking finding
+that it refutes no longer blocks, so answer the six questions again without
+it.
+
 ## Report
 
 Lead with the verdict and the version it applies to. Then:
