@@ -56,6 +56,9 @@ Check each claim against the current head before deciding:
 - When the claim is about a library, framework, or API, check the documentation
   or source for the installed version.
 - Check whether a later commit already handled it.
+- Before declining a comment because a guard in another layer covers it, such
+  as a server permission check, read which callers that guard lets through. A
+  guard that admits the caller the comment worries about does not cover it.
 
 Give each item one verdict:
 
