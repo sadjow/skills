@@ -60,6 +60,7 @@ into your agent's skill directory. Reload the agent if needed for discovery.
 - [refute-claims-before-posting](skills/refute-claims-before-posting/SKILL.md)
 - [external-code-review-prompt](skills/external-code-review-prompt/SKILL.md)
 - [explain-and-present](skills/explain-and-present/SKILL.md)
+- [explain-pr-at-high-level](skills/explain-pr-at-high-level/SKILL.md)
 - [github-team-delivery-review](skills/github-team-delivery-review/SKILL.md)
 - [github-media-attachments](skills/github-media-attachments/SKILL.md)
 - [commit-push-and-open-pr](skills/commit-push-and-open-pr/SKILL.md)
@@ -105,6 +106,7 @@ task; installing every overlapping skill is optional.
 | Pull-request review that posts its comments, follows up, and approves, or fixes the findings on your own pull request | `review-pr-autonomously` | `review-with-specialists` for the review itself; `watch-pr-until-merged` to take your own pull request to the merge |
 | Pull-request review where you approve each comment | `review-pr-collaboratively` | `leave-code-review-comments-collaboratively` when turning findings into approved comments |
 | A drafted comment, reply, or update whose claims an independent agent should try to disprove before it is posted | `refute-claims-before-posting` | The review skills call it for the drafts that need it; `make-wording-precise` for the wording of what survives |
+| What a pull request fixes and what to do with it, explained in the conversation before you read the code | `explain-pr-at-high-level` | `review-with-specialists` for a full review; `review-pr-collaboratively` to post the comments you approve |
 | Commit, push, and open a pull request | `commit-push-and-open-pr` | `github-media-attachments` for screenshots or video in the description |
 | One-paragraph pull request description, by explicit invocation | `describe-pr-in-one-paragraph` | `commit-push-and-open-pr` when the pull request does not exist yet |
 | Review feedback on your own pull request | `address-pr-review-comments` | `commit-push-and-open-pr` to push the fixes; `draft-and-post-team-updates` to tell reviewers |

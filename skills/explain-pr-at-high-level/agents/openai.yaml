@@ -1,0 +1,4 @@
+interface:
+  display_name: "Explain PR At High Level"
+  short_description: "Explain what a pull request fixes and where it stands"
+  default_prompt: "Use $explain-pr-at-high-level to explain each of these pull requests to me before I review them."
