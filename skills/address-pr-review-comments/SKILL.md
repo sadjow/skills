@@ -70,6 +70,12 @@ Give each item one verdict:
 | Not valid | The evidence contradicts the claim | Reply with the evidence |
 | Needs a decision | A product, scope, or design choice that the user or team owns | Ask the user instead of deciding |
 | Out of scope | Real, but unrelated to this pull request | Propose a follow-up issue |
+| Deferred | Real and related, but minor, on a pull request whose review rounds no longer converge | Reply once that it is a follow-up, without a code change |
+
+Use "Deferred" only after several rounds of fixes, when each push draws new
+findings and the newest ones contain no request from a person and no defect
+with a serious consequence, such as lost or wrong data, a security gap, or a
+broken main flow. Say so in the report, with the deferred findings listed.
 
 Hold bots and humans to the same standard. Automated reviewers often produce
 plausible findings that do not reproduce, so agreeing without evidence is a
