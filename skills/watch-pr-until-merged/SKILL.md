@@ -228,10 +228,12 @@ to stop, or when GitHub rejects a push or a merge for lack of permission.
   installed version's documentation.
 - Before a reply that tells a person their comment is not valid, apply
   `$refute-claims-before-posting` to the reply when it is available.
-- Push before replying, so the commit a reply names exists on the remote.
+- Push before replying, so the commit a reply links exists on the remote.
   Reply once per thread, written as the account that posts the reply, leading
-  with the outcome: "Fixed in abc1234: …" or "Kept as is because …", then one
-  or two sentences of evidence. Use the `addPullRequestReviewThreadReply` and
+  with the outcome: "Fixed: [what the commit changed](<commit URL>)" or "Kept
+  as is because …", then one or two sentences of evidence. Link a commit on a
+  phrase that says what it changed, and write its id only when the reader
+  needs it to act or to search. Use the `addPullRequestReviewThreadReply` and
   `resolveReviewThread` GraphQL mutations for threads, and
   `gh pr comment <pr> --body-file <file>` for a top-level answer.
 - Re-read a thread right before replying, and skip it when an equivalent reply

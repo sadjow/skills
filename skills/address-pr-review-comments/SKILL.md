@@ -102,8 +102,12 @@ Push before replying, so every commit a reply mentions exists on the remote.
 
 Reply once in each handled thread, in the pull-request author's voice:
 
-- Lead with the outcome, such as "Fixed in abc1234: …", "Kept as is because …",
-  or "Moved to #456".
+- Lead with the outcome, such as "Fixed: [the retry now stops after three
+  attempts](<commit URL>)", "Kept as is because …", or "Moved to #456".
+- Refer to a commit with a link on a phrase that says what the commit
+  changed, because a commit id tells a person nothing about the change. Write
+  the id only when the reader needs it to act or to search, such as a commit
+  to revert.
 - Add one or two sentences of evidence: the test that covers it, the reproduced
   case, or a documentation link.
 - Leave out stock praise and apologies, and mention AI assistance only when the

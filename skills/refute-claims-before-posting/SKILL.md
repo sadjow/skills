@@ -31,7 +31,7 @@ table says, before the decision in the next section:
 
 | Claim in the draft | Settled by |
 | --- | --- |
-| "Fixed in `abc1234`" | The commit is on the remote branch and changes the lines the text is about. What the code does after the fix is a separate claim about behavior, which a test or a run settles. |
+| "Fixed", with a link to a commit or a commit id | The commit is on the remote branch and changes the lines the text is about. What the code does after the fix is a separate claim about behavior, which a test or a run settles. |
 | "Tests pass", "CI is green" | A run in this session at the commit the text names, or at the pull request's head commit when it names none, or the check results the host reports for that commit. A memory of an earlier run is not a result, and neither is the partial output of a command that timed out. |
 | "Merged", "deployed", "released" | The host's current state for that exact word. Merged does not mean deployed. |
 | A statement about what documentation, a specification, or an earlier discussion says | The page, read now and for the installed version, contains the statement. A recollection of the page does not settle it. |
