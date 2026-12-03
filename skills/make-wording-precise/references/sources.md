@@ -1,8 +1,9 @@
 # Research basis
 
-Checked 2026-11-10. Each quotation below was read on the linked page on that
-date. Open the sources again when a style guide changes; this record explains
-the checks, it does not pin them.
+Checked 2026-11-10; the time zone rows were read on 2026-12-03. Each
+quotation below was read on the linked page on its date. Open the sources
+again when a style guide changes; this record explains the checks, it does
+not pin them.
 
 No source here is a requirement for ordinary prose. RFC 8174 is a requirement
 only inside documents that adopt it.
@@ -25,7 +26,12 @@ only inside documents that adopt it.
 | Time and quantity | "For up to 12 aircraft" can include or exclude 12; "minimum" and "maximum" leave the interval open or closed | Ambiguity Handbook, section 5.1 |
 | Time and quantity | "after, before, next, previous, etc.: Each of these indexical words has a fixed meaning but a variable reference." | Ambiguity Handbook, section 5.1 |
 | Time and quantity | "use 'to' in time ranges, not hyphens, en rules or em dashes"; "Midnight is the first minute of the day, not the last. You should consider using '11:59pm' to avoid confusion about a single, specific time." | [GOV.UK A to Z style guide, Times](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/) |
-| Time and quantity | Avoid a time zone unless it is necessary; when one is needed, spell out the region and add the UTC offset | [Google developer documentation style guide, dates and times](https://developers.google.com/style/dates-times) |
+| Time zones | "Avoid using time zones unless absolutely necessary." "Let the reader know if the time is local to their time"; "If using a specific time zone, spell out the region and include the UTC or GMT label as a parenthetical." | [Google developer documentation style guide, dates and times](https://developers.google.com/style/dates-times) |
+| Time zones | "Include the time zone when it matters to customers, such as in an event listing. In time stamps that automatically display the customer's local time, you don't need to include the time zone." | [Microsoft Writing Style Guide, time and place](https://learn.microsoft.com/en-us/style-guide/global-communications/time-place) |
+| Time zones | "Don't abbreviate unless space is severely limited. If you must abbreviate, use ET, CT, MT, and PT. Don't specify standard time or daylight saving time unless you're providing information about a specific event where that information matters." "For time zones without names, refer to the offset from Coordinated Universal Time." Its examples include "Eastern Time (UTC-5)" | [Microsoft Writing Style Guide, date and time terms](https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/term-collections/date-time-terms) |
+| Time zones | "If the content or service helps users who are outside the UK, include 'UK time'." | [GOV.UK A to Z style guide, Times](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/) |
+| Time zones | "Text containing a date or time should display that date in the local timezone of the person seeing the text." | [Slack developer documentation, formatting message text](https://docs.slack.dev/messaging/formatting-message-text) |
+| Time zones | An incident timeline dated "2015-10-21 (all times UTC)" keeps one stated zone for the whole record | [Google Site Reliability Engineering, example postmortem](https://sre.google/sre-book/example-postmortem/) |
 | Connectives | "Since is ambiguous; it can refer to the passage of time. Because refers to causation or the reason for something." The same entry exists for "as" | [Google developer documentation style guide, word list](https://developers.google.com/style/word-list) |
 | Obligation and possibility | "'must' for an obligation", "'may' for a discretionary action", "'should' for a recommendation" | [plainlanguage.gov archive, use "must" to indicate requirements](https://raw.githubusercontent.com/GSA/plainlanguage.gov/main/_pages/guidelines/conversational/use-must-to-indicate-requirements.md) |
 | Obligation and possibility | Reserve "may" for official policy or legal considerations; use "can" for permission and "can" or "might" for possibility | [Google developer documentation style guide, word list](https://developers.google.com/style/word-list) |
@@ -50,8 +56,13 @@ pragmatic in sections 3.3.1 to 3.3.4.
 - **"May".** plainlanguage.gov assigns "may" to a discretionary action; Google
   reserves it for policy and legal text. The skill avoids "may" where either
   sense could be read, and keeps it as a defined term.
-- **Time zones.** Google advises against a time zone unless it is necessary.
-  The skill adds one only for readers in more than one zone.
+- **Time zones.** Google advises against a time zone unless it is absolutely
+  necessary; Microsoft and GOV.UK add one when readers are outside the local
+  zone. The skill names the zone when a reader could take the time as
+  another zone's. The style guides read here cover times that a writer sets,
+  such as an event. None says which zone to write in when the time comes
+  from a system that records another zone. Slack states the readers' local
+  zone as the aim for text that an app publishes.
 - **"Only".** The handbook says that most native English speakers put "only"
   before the verb whatever it limits (section 5.3.1). Readers used to that
   form can miss a careful placement, so restructuring the sentence is
@@ -80,6 +91,10 @@ drafts.
 - Count a second reading only when a reader could take it and would then act
   or expect something different. The handbook's remark on generality
   (section 3.3.5) supports this threshold by inference.
+- Write a time read from a system in the readers' zone, add UTC in
+  parentheses for readers who will match it against logs, and convert with a
+  time zone database. This rule comes from a status report that gave
+  deployment times in UTC to a reader in another zone.
 - "Next Friday" and "biweekly" as examples: no style-guide entry was found
   for either. The handbook's indexical-word entry supports the first by
   inference.

@@ -61,9 +61,24 @@ places below. Rewrite the sentence until one reading remains.
   admins".
 - **Time and quantity.** Replace "next Friday", "soon", and "recently" with
   the date. Say whether the end of a range counts: "up to and including 12".
-  Give a deadline its time: "by 11:59pm on Tuesday". Add the time zone only
-  when the readers are in more than one. "Biweekly" becomes "every two
-  weeks" or "twice a week", whichever is meant.
+  Give a deadline its time: "by 11:59pm on Tuesday". "Biweekly" becomes
+  "every two weeks" or "twice a week", whichever is meant.
+- **Time zones.** Write a clock time in the readers' time zone, not the
+  writer's or the system's: "10:18 AM Eastern Time", not "15:18 UTC", for
+  readers in New York. Name the zone whenever a reader could take the time
+  as another zone's, which covers readers in more than one zone and any time
+  read from a system. Name it by region or by offset, "Eastern Time" or
+  "UTC-3"; "EST" and "EDT" are each correct for only part of the year. For
+  readers in several zones, use the zone most of them share and add UTC in
+  parentheses: "10:18 AM Eastern Time (15:18 UTC)". Add UTC the same way
+  for readers who will match the time against logs. Convert with a time
+  zone database, because the offset changes with daylight saving time, and
+  write the date that the readers' zone gives: 02:00 UTC on a Tuesday in
+  July is 10:00 PM Eastern Time on Monday. Give the UTC time its own date
+  when that date differs. When the readers' zone is unknown, keep the
+  source's zone and name it. Leave a time unchanged inside a timeline or
+  table headed with its zone, such as "all times UTC", and in code,
+  queries, and quoted output.
 - **Connectives.** "Since", "as", "while", and "once" carry a time sense and
   a reason sense. Use "because" for a reason and "after" or "during" for time.
 - **Obligation and possibility.** Use "must" for a requirement, "can" for
