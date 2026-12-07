@@ -85,6 +85,7 @@ into your agent's skill directory. Reload the agent if needed for discovery.
 - [browser-harness](skills/browser-harness/SKILL.md)
 - [rex-project-services](skills/rex-project-services/SKILL.md)
 - [tmux-project-services](skills/tmux-project-services/SKILL.md)
+- [hand-off-to-new-rex-session](skills/hand-off-to-new-rex-session/SKILL.md)
 - [next-step](skills/next-step/SKILL.md)
 
 The focused interaction and LiveView skills can be installed separately from the
@@ -118,6 +119,7 @@ task; installing every overlapping skill is optional.
 | Your stand-up from your own recent pull requests and issues | `write-standup` | `draft-and-post-team-updates` to post it; `github-team-delivery-review` for whole-team delivery |
 | Before/after UI screenshots or scrolling video | `ui-comparison-evidence` | `github-media-attachments` for uploads; `flutter-text-scaling-accessibility` for Flutter scaling checks |
 | Where a work session stands and what to do next | `next-step` | `explain-and-present` when the answer needs a longer briefing |
+| Move work into a new Rex terminal session that runs a coding agent you choose, started with a brief | `hand-off-to-new-rex-session` | `rex-project-services` for the project's servers and workers |
 | Agent harness maintenance | `improve-project-agent-harness` | `evolve-agent-harness` when retaining a lesson from concrete feedback |
 | Name, rename, or split a skill | `name-agent-skills` | `skill-creator` for the rest of the skill; `upgrade-agent-skills` for a collection audit or migration |
 | Create or refine one skill | `skill-creator` | `agent-skill-content-research` for domain knowledge gaps |
