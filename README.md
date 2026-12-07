@@ -83,6 +83,7 @@ into your agent's skill directory. Reload the agent if needed for discovery.
 - [name-agent-skills](skills/name-agent-skills/SKILL.md)
 - [upgrade-agent-skills](skills/upgrade-agent-skills/SKILL.md)
 - [browser-harness](skills/browser-harness/SKILL.md)
+- [rex-project-services](skills/rex-project-services/SKILL.md)
 - [tmux-project-services](skills/tmux-project-services/SKILL.md)
 - [next-step](skills/next-step/SKILL.md)
 
@@ -134,7 +135,7 @@ before removing an old installation; preserve any local customizations.
 
 Markdown-only skills need no runtime. Executable helpers describe their own
 requirements: Python 3 for review and complexity tools, Git and GitHub CLI for
-GitHub operations, tmux for service management, and ffmpeg/ffprobe for frame
+GitHub operations, Rex or tmux for service management, and ffmpeg/ffprobe for frame
 extraction. Browser and API workflows need the relevant configured
 tools and user-provided authentication. Installing a skill does not install those
 tools or authorize an external action.
