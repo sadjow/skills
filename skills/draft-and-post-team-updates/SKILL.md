@@ -88,7 +88,14 @@ syntax shows up there as literal text.
 ## Approve, then post
 
 1. Show the exact draft with its target: platform, channel or item, thread, and
-   mentions. When the message reports findings, list each claim beneath it
+   mentions. Render the draft in the markup of the surface where the user
+   reviews it, such as Markdown in a terminal or chat, because the target's
+   API markup, such as `<url|text>` links and `<@USERID>` mentions, does not
+   render there and is hard to read. Note how the markup changes when it is
+   posted; the words, links, mentions, and target stay as approved. When the
+   user reviews in the target app itself, such as a saved draft, or will paste
+   the text by hand, show it as that app will. When the message reports
+   findings, list each claim beneath it
    with its source, and mark any you did not check at its owner. When
    `$refute-claims-before-posting` is available, apply it to a finding that
    readers will act on and that no command reproduced, and show its result
