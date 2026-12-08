@@ -1,0 +1,4 @@
+interface:
+  display_name: "Watch PR Until Ready"
+  short_description: "Watch a PR, assess and fix valid review comments in separate commits, and stop before merge"
+  default_prompt: "Use $watch-pr-until-ready to keep watching my pull request, assess each review comment, fix only valid ones in separate commits, and report when it is ready to merge without merging."

@@ -1,6 +1,6 @@
 ---
 name: watch-pr-until-merged
-description: Keep watching your open pull requests until each one is merged. Verify and address new review comments, reply to and resolve their threads, fix failing checks, push, and merge once reviews and CI allow it. Use for requests such as "keep watching the PR and merge it when ready". For one pass over the comments without merging, use address-pr-review-comments.
+description: Keep watching your open pull requests until each one is merged. Verify and address new review comments, reply to and resolve their threads, fix failing checks, push, and merge once reviews and CI allow it. Use for requests such as "keep watching the PR and merge it when ready". For watching without merging, use watch-pr-until-ready. For one pass over the comments without watching or merging, use address-pr-review-comments.
 ---
 
 # Watch PR Until Merged
