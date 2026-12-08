@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+set -u
+
+usage() {
+  cat >&2 <<'USAGE'
+Usage: wait-for-delegated-report REPORT_FILE SESSION_ID BLOCK_ID [MAX_MINUTES]
+
+Waits until a delegated agent's report file exists, or until the agent in the
+Rex pane stops working without one. Prints one line and exits with:
+  0   report   the report file exists
+  10  blocked  the agent waits for the user: a permission, a question, or a sign-in
+  11  stopped  the agent is not working, or reports no status, and wrote no report
+  12  closed   the pane cannot be read
+  13  timeout  MAX_MINUTES passed (default 120) while the agent was working
+USAGE
+  exit 64
+}
+
+[ $# -ge 3 ] && [ $# -le 4 ] || usage
+report_file=$1
+session_id=$2
+block_id=$3
+max_minutes=${4:-120}
+
+seconds_between_checks=15
+checks_before_stopped=4
+checks_before_closed=2
+deadline=$(($(date +%s) + max_minutes * 60))
+stopped_checks=0
+closed_checks=0
+
+agent_status() {
+  rex block call -s "$session_id" -b "$block_id" program_status 2>/dev/null |
+    jq -er '(.records // []) as $records
+      | ($records | map(select(.state == "blocked")) | first)
+        // ($records | map(select(.id == null)) | first)
+        // ($records | first)
+      | if . then "\(.state) \(.kind // "")" else "unreported " end' 2>/dev/null
+}
+
+while :; do
+  if [ -f "$report_file" ]; then
+    echo "report: $report_file"
+    exit 0
+  fi
+
+  if status=$(agent_status); then
+    closed_checks=0
+    case "$status" in
+      blocked*)
+        echo "blocked: the agent waits for the user (${status#blocked })"
+        exit 10
+        ;;
+      done* | idle* | error* | unreported*)
+        stopped_checks=$((stopped_checks + 1))
+        ;;
+      *)
+        stopped_checks=0
+        ;;
+    esac
+  else
+    closed_checks=$((closed_checks + 1))
+  fi
+
+  if [ "$closed_checks" -ge "$checks_before_closed" ]; then
+    echo "closed: the pane $block_id cannot be read"
+    exit 12
+  fi
+  if [ "$stopped_checks" -ge "$checks_before_stopped" ]; then
+    echo "stopped: the agent's status is ${status%% *} and it wrote no report"
+    exit 11
+  fi
+  if [ "$(date +%s)" -ge "$deadline" ]; then
+    echo "timeout: no report after $max_minutes minutes"
+    exit 13
+  fi
+  sleep "$seconds_between_checks"
+done
