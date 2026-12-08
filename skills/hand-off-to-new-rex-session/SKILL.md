@@ -1,6 +1,6 @@
 ---
 name: hand-off-to-new-rex-session
-description: Move work from the current conversation into a new Rex terminal session that runs a chosen coding agent, such as Codex or Claude Code under a named profile, started with a self-contained brief. Use when asked to hand off, move, or continue work in a new Rex session.
+description: Move work from the current conversation into a new Rex terminal session that runs a coding agent, such as Codex or Claude Code under the current profile or a named one, started with a self-contained brief. Use when asked to hand off, move, or continue work in a new Rex session.
 ---
 
 # Hand Off to a New Rex Session
@@ -11,22 +11,17 @@ This skill covers the handoff. For other Rex work, such as arranging panes, use 
 
 ## Choose the agent command
 
-The user names an agent and often a profile, such as "Codex with the work profile". A profile is usually a separate command that starts the agent with its own configuration directory and account, such as `codex-work` beside `codex`. Resolve the request to one command:
+A profile is a separate command that starts an agent with its own configuration directory and account. The default profile's command is the agent's command: `codex` for Codex and `claude` for Claude Code. Every other profile's command is the agent's command, a hyphen, and the profile's name in lowercase, such as `codex-work` for the profile `work`. The command decides which account and which organization receive the brief and the code that the agent reads. Choose it in the three steps below, and ask the user only where a step says to ask:
 
-```bash
-agent=codex
-printf '%s\n' "$PATH" | tr ':' '\n' | while IFS= read -r dir; do
-  ls "$dir" 2>/dev/null | grep -E "^$agent(-|$)" | while IFS= read -r name; do
-    [ -x "$dir/$name" ] && printf '%s\n' "$name"
-  done
-done | sort -u
-```
+1. **Agent.** Use the agent that the user names. When the user names none, use the other one of Codex and Claude Code: Codex from Claude Code, and Claude Code from Codex; from any other agent, ask. A request that names only a profile, such as "hand this off to the work profile", names no agent.
+2. **Profile.** Use the profile that the user names. A request for the user's own or personal account names the default profile, unless the chosen agent has a command for a profile with that name, such as `codex-personal`. When the user names no profile, keep the profile that this agent runs under. Read this agent's configuration directory from `CLAUDE_CONFIG_DIR` in Claude Code or from `CODEX_HOME` in Codex: an unset variable means the default profile, and a directory such as `~/.claude-work` or `~/.codex-work` means the profile `work`.
+3. **Command.** Check that the chosen profile's command exists, for example with `command -v codex-work`. The check does not find shell aliases.
 
-The list can also hold the agent's helper programs, and it does not show shell aliases.
+   - When the command exists, use it.
+   - When the command is missing and the user named the profile, tell the user that the command is missing and ask which command to start.
+   - When the command is missing and the user named no profile, use the default profile's command without asking. The default profile signs in to a different account, so first read the user's and the project's instructions: when one of them requires the work to stay in a named account or organization, treat the default profile's account as outside it, report the missing command, and stop.
+   - When the default profile's command is missing too, report that and stop.
 
-- When exactly one command fits the agent and the profile that the user named, use it. A request that names a profile names its command.
-- When no command fits, or the user named no profile and profile commands exist beside the default one, ask the user which command to start. Never start the default profile in place of a named one: the command decides which account and which organization receive the brief and the code that the agent reads.
-- When you know that the command's account belongs to a different organization than the work, and the user did not name that command for this work, say so and get the user's confirmation before starting it.
 - Run `COMMAND --help` and read whether the command accepts a first message as an argument, shown as `[PROMPT]` or similar in its usage line. Codex CLI and Claude Code do.
 - Add no option that widens what the agent may do without asking, such as one that skips approvals or the sandbox, unless the user asks for it. The profile's own configuration decides.
 
