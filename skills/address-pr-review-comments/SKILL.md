@@ -97,8 +97,10 @@ reviewer, the verdict, one line of evidence, and the planned action.
 - Make the smallest change that resolves the verified concern. For a
   reproducible bug, add a focused regression test and confirm it fails before
   the fix.
-- Group fixes by root cause, with one commit per root cause, so each reply can
-  point at its own commit. Follow the project's commit conventions.
+- Group fixes by root cause, with one focused commit per distinct valid finding
+  or shared root cause, so each reply can point at its own commit and single
+  fixes stay revertible. Batch the round's commits into one push. Follow the
+  project's commit conventions.
 - Run the checks that cover the changed code, and the CI job that failed.
 - Keep cleanups that no reviewer asked for out of this pull request.
 

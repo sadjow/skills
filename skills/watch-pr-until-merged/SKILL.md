@@ -89,10 +89,15 @@ gh pr checks <pr>
 
    | Verdict | Action |
    | --- | --- |
-   | Valid, or partly valid | Fix the verified concern, run the checks that cover it, push, reply with the commit and the evidence, resolve |
+   | Valid, or partly valid | Fix the verified concern in its own focused commit, run the checks that cover it, push once for the round, reply with the commit and the evidence, resolve |
    | Already handled | Reply with the commit that handled it, resolve |
    | Not valid | Reply with the evidence that contradicts the claim, resolve |
    | Needs the user: a product, scope, or design choice, or real work outside this pull request | Ask the user, leave the thread open |
+
+   Address valid findings one by one into separate commits (one commit per
+   distinct valid finding, or one commit for comments sharing the same root
+   cause) so each reply links directly to the commit that fixed it, and batch
+   the round's commits into one push.
 
    Handle an answer to a thread you declined yourself, not through the
    companion skill: verify again with the new argument. If you still disagree,
