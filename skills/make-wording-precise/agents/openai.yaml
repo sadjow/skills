@@ -1,0 +1,6 @@
+interface:
+  display_name: "Make Wording Precise"
+  short_description: "Rewrite text so each sentence has one reading"
+  default_prompt: "Use $make-wording-precise to rewrite this text so that each sentence has one possible reading in plain words."
+policy:
+  allow_implicit_invocation: false
