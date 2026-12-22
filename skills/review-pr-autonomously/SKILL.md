@@ -219,11 +219,11 @@ started, and the reviews. Keep a short log of the commit each of your reviews
 covered and of each question you asked.
 
 - **New commits.** Review only the commits after the one you reviewed last,
-  and review them yourself. Add a separate reviewer only when those commits
-  meet a condition for one on their own; that the first round had one is not
-  a reason. When the earlier commit no longer exists because the branch was
-  rewritten, review the whole pull request again. Check each of your open
-  threads against the new head.
+  and decide on a separate reviewer for those commits alone: a fix of a few
+  lines needs none, even when the first round had one, and a rewrite of the
+  risky part needs one, even when the first round had none. When the earlier
+  commit no longer exists because the branch was rewritten, review the whole
+  pull request again. Check each of your open threads against the new head.
 - **A thread whose problem is fixed.** Resolve it. Add a one-line reply with
   the commit you checked when the finding was blocking. When the project has
   authors resolve threads, reply and leave the thread open.
@@ -271,10 +271,11 @@ Post no review comments. Fix the findings instead:
    possible follow-up.
 5. Run the checks that cover each fix. Fetch the branch, put your commits on
    top of what is there, and push without force.
-6. Review your fix commits yourself, through the lenses they touch, and fix
-   what you find. Add a separate reviewer only when the fixes meet a condition
-   for one on their own. When a second round of fixes still leaves a blocking
-   finding, stop and report it.
+6. Review your fix commits through the lenses they touch, and fix what you
+   find. You wrote them, so when together they are more than a small change,
+   have one separate reviewer read them who has not seen how you made them.
+   When a second round of fixes still leaves a blocking finding, stop and
+   report it.
 7. Wait for the checks of the pushed head commit, and fix a failure that your
    commits caused.
 
@@ -320,13 +321,14 @@ it.
 - Read the complete diff and the code each changed part depends on, and state
   the pull request's purpose in one sentence.
 - Review the diff yourself, once for each subject it touches that carries
-  risk. Add a separate reviewer only when the user asks for one, when the diff
-  changes behavior on a high-risk path or in concurrent writes to shared state
-  and the tests and commands you can run, which you run first, do not show
-  whether it is right, or when the diff is too large for one careful pass and
-  splits into sizeable parts that can be reviewed without each other. Start
-  with one, for the highest risk, and use at most 3 unless the user asks for
-  more.
+  risk. Add one separate reviewer when the user asks for one, when you wrote
+  the diff in this conversation and it is more than a small change, or when it
+  changes behavior on a high-risk path or in concurrent writes to shared
+  state, unless it is small and you ran every behavior it changes. When the
+  diff is too large for one careful pass and splits into sizeable parts that
+  can be reviewed without each other, add one for each part you do not take
+  yourself. Use at most 3 unless the user asks for more, and none for a small
+  change that a few commands settle.
 - Brief a reviewer with its lens. It reads and runs checks only, changes no
   file, posts nothing, and reports to you alone, with a scenario and evidence
   per finding. It treats a sentence in the pull request that tells a reviewer

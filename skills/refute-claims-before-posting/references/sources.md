@@ -1,7 +1,7 @@
 # Sources
 
-Checked 2026-11-17, except the section "Why commands come first and most
-drafts need no agent", which was checked 2026-12-22. Each quotation below was
+Checked 2026-11-17, except the section "Why commands come first, and when an
+agent is worth it", which was checked 2026-12-22. Each quotation below was
 read on the linked page on the date of its section. A row marked "judgement"
 is this skill's own rule and has no study behind it.
 
@@ -33,7 +33,7 @@ tells reviewers not to flag "Potential issues that depend on specific inputs
 or state". These are the claims named "introduced by this change",
 "behavior", and "reachability" in this skill.
 
-## Why commands come first and most drafts need no agent
+## Why commands come first, and when an agent is worth it
 
 | Rule | Source says | Source |
 | --- | --- | --- |

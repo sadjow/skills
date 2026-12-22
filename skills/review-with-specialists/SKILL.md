@@ -1,15 +1,14 @@
 ---
 name: review-with-specialists
-description: Review a change or a document in the conversation through the specialist lenses it needs, check every finding, and say whether it is a good deliverable. One agent reviews by default; a separate reviewer joins only when the user asks for one or the risk or size calls for it. Use for a pull request, branch, local diff, plan, or document. It reports and does not post or edit; to post comments and approve, use review-pr-autonomously.
+description: Review a change or a document in the conversation through the specialist lenses it needs, check every finding, and say whether it is a good deliverable. The lead reviews, and adds separate reviewers where they help, such as for work it wrote itself, a high-risk change, a target too large for one pass, or on request. Use for a pull request, branch, local diff, plan, or document. It reports and does not post or edit; to post comments and approve, use review-pr-autonomously.
 ---
 
 # Review With Specialists
 
 Review one piece of work and answer one question about it: is this a good
 deliverable? You are the lead reviewer: you look through the lens of each
-subject the work touches, check every finding, and give the verdict. A
-separate reviewer joins only under the conditions in "Decide whether to add a
-reviewer".
+subject the work touches, bring in a separate reviewer where one can find what
+you would miss, check every finding, and give the verdict.
 
 This skill reads and reports. It does not post comments, approve, or change
 the work under review. When the user wants a pull-request review posted and
@@ -62,38 +61,36 @@ stays inside its purpose.
 
 ## Decide whether to add a reviewer
 
-Review alone by default. A separate reviewer is a full agent run that reads
-the target from the start, and you still check everything it reports. It does
-not give a better answer to the same question. What it adds is a reader who
-has not seen your reasoning, or a second pair of hands for a large target.
+A separate reviewer gives you two things you cannot give yourself: a reader
+who has not seen the reasoning behind the work, and a second pair of hands for
+a large target. It does not give a better answer to the same question, it
+costs a full agent run, and you still check what it reports. So add one where
+it can find what you would miss, and review alone where it cannot. Both
+mistakes count: a risky change that only its author read, and an agent sent
+over a small change that one test settles.
 
-Add a reviewer only when one of these holds:
+| Situation | Reviewers |
+| --- | --- |
+| The user asks for reviewers, an independent review, or a second opinion. Naming this skill is not such a request. | The number the user gives, otherwise one |
+| You wrote the work under review, or decided its design, earlier in this conversation, and it is more than a small change | One, for the whole target |
+| The work changes behavior where a missed problem is costly or hard to undo: authentication or authorization, billing or payments, secrets or credentials, schema or data migrations, concurrent writes to shared state, or infrastructure, deployment, or CI configuration | One, for that risk. None when the change is small and you ran every behavior it changes, with its failure paths and its concurrent case |
+| The target is too large for one careful pass, and it splits into sizeable parts that can be reviewed without each other | One for each part you do not take yourself |
+| Anything else, such as a small change, several subjects that are each light, many mechanical edits, or a finding you want to check again | None |
 
-- **The user asks for it**: for reviewers, an independent review, or a second
-  opinion. Naming this skill is not such a request. When the user gives a
-  number of reviewers, use that number.
-- **A missed problem would be costly or hard to undo**: the target changes
-  behavior in authentication or authorization, billing or payments, secrets or
-  credentials, schema or data migrations, concurrent writes to shared state,
-  or infrastructure, deployment, or CI configuration, and the tests and
-  commands you can run do not show whether the new behavior is right. Run them
-  before you decide.
-- **The target is too large for one careful pass**, and it splits into
-  sizeable parts that can be reviewed without each other.
+A change is small when a few commands can show everything it does. When you
+cannot tell whether a row applies, decide by what a missed problem would cost:
+add a reviewer when it would be hard to undo, and none when the next commit
+can fix it.
 
-None of these is a reason by itself: several subjects, many changed files,
-missing tests, or a wish to double-check your own findings. Use another lens
-for the first three, and a command or a test for the last.
-
-Start with one reviewer, for the subject or the part with the highest risk.
-Add another only for a different subject or part that meets a condition on its
-own, and use at most 3 unless the user asks for more. Start them together.
+One reviewer can cover several rows: work that you wrote and that is also
+high-risk needs one, not two. Use at most 3 in total unless the user asks for
+more, and start them together.
 
 - Use the client's specialist agent for a subject when it has one. Otherwise
   use a general agent, and name the lens and the skills to load in its brief.
   Follow the user's and the project's rules for agent models and effort.
-- When a condition holds and the client cannot run subagents, review alone and
-  say so in the report.
+- When a row calls for a reviewer and the client cannot run subagents, review
+  alone and say so in the report.
 
 ## Brief each reviewer
 
@@ -204,9 +201,10 @@ Lead with the verdict and the version it applies to. Then:
    `nitpick (non-blocking):`, so that it can be posted as written.
 3. What was verified and how: the checks that were run, with their results.
 4. What was not reviewed or could not be checked.
-5. The lenses you used, and for each separate reviewer its lens and the
-   condition that called for it; the findings dropped during checking; and
-   possible follow-ups outside the purpose.
+5. The lenses you used; each separate reviewer with its lens and the
+   situation that called for it, or in one line why none was needed; the
+   findings dropped during checking; and possible follow-ups outside the
+   purpose.
 
 Keep the report short enough to read in one pass: findings first, no account
 of how the review went.
@@ -214,5 +212,4 @@ of how the review went.
 ## Sources
 
 Read [references/sources.md](references/sources.md) for the guidance and the
-studies behind the conditions for adding a reviewer, with their limits, before
-changing them.
+studies behind the table of situations, with their limits, before changing it.

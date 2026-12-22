@@ -69,10 +69,10 @@ yourself.
 
 ## Decide which drafts need a refuter
 
-Most rounds need no refuter. A refuter is a full agent run, so it is for a
-claim that you could not settle in a draft where a wrong claim costs a person
-time or trust. Decide for each draft, in this order, and stop at the first
-step that applies:
+A refuter is a full agent run. It is worth that for a claim that you could not
+settle, in a draft where a wrong claim costs a person time or trust. It adds
+nothing to a claim that a command settled. Decide for each draft, in this
+order, and stop at the first step that applies:
 
 1. **Skip** a draft that asserts nothing about how the code or the system
    behaves: a question, praise, a nitpick, or a preference. Naming the line
