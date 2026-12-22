@@ -1,14 +1,15 @@
 ---
 name: review-with-specialists
-description: Review a change or a document in the conversation with 2 to 5 specialist reviewers chosen from what it touches, check every finding, and say whether it is a good deliverable. Use for a pull request, branch, local diff, plan, or document. It reports and does not post or edit; to post comments and approve, use review-pr-autonomously.
+description: Review a change or a document in the conversation through the specialist lenses it needs, check every finding, and say whether it is a good deliverable. One agent reviews by default; a separate reviewer joins only when the user asks for one or the risk or size calls for it. Use for a pull request, branch, local diff, plan, or document. It reports and does not post or edit; to post comments and approve, use review-pr-autonomously.
 ---
 
 # Review With Specialists
 
 Review one piece of work and answer one question about it: is this a good
-deliverable? Reviewers who each know one subject find more than one generalist
-does, and they also report findings that do not hold. So the specialists look,
-and you, the lead reviewer, check what they report and give the verdict.
+deliverable? You are the lead reviewer: you look through the lens of each
+subject the work touches, check every finding, and give the verdict. A
+separate reviewer joins only under the conditions in "Decide whether to add a
+reviewer".
 
 This skill reads and reports. It does not post comments, approve, or change
 the work under review. When the user wants a pull-request review posted and
@@ -38,10 +39,10 @@ followed up, use `$review-pr-autonomously` when it is available.
 A re-review covers only what changed after the version you reviewed before,
 plus each earlier finding checked against the new version.
 
-## Choose the reviewers
+## Review through each lens
 
-List the subjects the target touches, then choose 2 to 5 reviewers, each with
-one lens:
+List the subjects the target touches, and choose a lens for each one that
+carries risk:
 
 | Kind of subject | Examples |
 | --- | --- |
@@ -50,27 +51,53 @@ one lens:
 | The evidence | whether the tests fail without the change and cover its failure paths |
 | The reader, for a document | a first-time reader, a checker of each claim against its source, an expert in the domain |
 
-- Choose by risk, not by number of changed files. One changed line in a
-  migration is worth a reviewer; forty renamed imports are not.
-- Use 2 reviewers when the target has one subject: its specialist, and the
-  lens most likely to see what that specialist misses, usually the evidence.
-  Use more only when the target has more subjects. When more than 5 apply,
-  keep the 5 with the highest risk and take the others yourself.
+Choose by risk, not by number of changed files. One changed line in a
+migration deserves its own lens; forty renamed imports do not.
+
+Take the lenses one at a time: load the skills for the subject, read the
+target again for that subject alone, and note what you checked. Then take what
+no single lens covers: the purpose, the parts where two subjects meet, the
+claims the description makes about earlier behavior, and whether the work
+stays inside its purpose.
+
+## Decide whether to add a reviewer
+
+Review alone by default. A separate reviewer is a full agent run that reads
+the target from the start, and you still check everything it reports. It does
+not give a better answer to the same question. What it adds is a reader who
+has not seen your reasoning, or a second pair of hands for a large target.
+
+Add a reviewer only when one of these holds:
+
+- **The user asks for it**: for reviewers, an independent review, or a second
+  opinion. Naming this skill is not such a request. When the user gives a
+  number of reviewers, use that number.
+- **A missed problem would be costly or hard to undo**: the target changes
+  behavior in authentication or authorization, billing or payments, secrets or
+  credentials, schema or data migrations, concurrent writes to shared state,
+  or infrastructure, deployment, or CI configuration, and the tests and
+  commands you can run do not show whether the new behavior is right. Run them
+  before you decide.
+- **The target is too large for one careful pass**, and it splits into
+  sizeable parts that can be reviewed without each other.
+
+None of these is a reason by itself: several subjects, many changed files,
+missing tests, or a wish to double-check your own findings. Use another lens
+for the first three, and a command or a test for the last.
+
+Start with one reviewer, for the subject or the part with the highest risk.
+Add another only for a different subject or part that meets a condition on its
+own, and use at most 3 unless the user asks for more. Start them together.
+
 - Use the client's specialist agent for a subject when it has one. Otherwise
   use a general agent, and name the lens and the skills to load in its brief.
   Follow the user's and the project's rules for agent models and effort.
-- Review alone, without reviewers, when the client cannot run subagents, when
-  the user asks for that, or when the target is small, has one subject, and
-  touches none of the concerns in the table. Say that you did.
-
-You review too, whatever the number of reviewers. Take what no single lens
-covers: the purpose, the parts where two subjects meet, the claims the
-description makes about earlier behavior, and whether the work stays inside
-its purpose.
+- When a condition holds and the client cannot run subagents, review alone and
+  say so in the report.
 
 ## Brief each reviewer
 
-A reviewer knows only what its brief says. Give each one:
+When you add a reviewer, it knows only what its brief says. Give each one:
 
 - the target and how to read it: the repository path, the base and head
   commits or the file list, and the one-sentence purpose;
@@ -91,8 +118,8 @@ A reviewer knows only what its brief says. Give each one:
 Ask for evidence a reader can follow to its source: a command and its output,
 a test, or the documentation of the installed version, one source per claim.
 Do not put your own suspicions in a brief, because a reviewer that is handed a
-suspicion tends to confirm it. Start the reviewers together and review your
-own part while they work.
+suspicion tends to confirm it. Continue with your own lenses while a reviewer
+works.
 
 Keep the reviewers independent. When two reviewers report the same problem
 without having seen each other's work, the agreement is evidence. When one
@@ -100,7 +127,9 @@ reviewer started from another's report, it is one report.
 
 ## Check every finding
 
-A reviewer's report is a claim. Before a finding goes into the review:
+A finding is a claim, whether you or a reviewer made it. Settle it yourself
+with the code, a command, or a test, not with another agent. Before a finding
+goes into the review:
 
 1. Read the code or text at its location in the version under review.
 2. Reproduce a claim about behavior with a test, a command, or a concrete
@@ -153,9 +182,14 @@ The verdict is one of:
 Non-blocking findings do not change the verdict.
 
 Before you report "Not yet", apply `$refute-claims-before-posting` to the
-text of each blocking finding when the skill is available. A blocking finding
-that it refutes no longer blocks, so answer the six questions again without
-it.
+text of the blocking findings when the skill is available. It decides whether
+any claim is still open enough to need a separate agent. One agent per claim
+is enough: a finding that a separate reviewer reached on its own, and whose
+evidence you checked, needs no refuter. When the skill that called this one
+applies `$refute-claims-before-posting` to the comments before posting them,
+leave it to that skill, so that the same claims are not checked twice. A
+blocking finding that is refuted no longer blocks, so answer the six
+questions again without it.
 
 ## Report
 
@@ -168,11 +202,17 @@ Lead with the verdict and the version it applies to. Then:
    [Conventional Comments](https://conventionalcomments.org/) label such as
    `issue (blocking):`, `suggestion (non-blocking):`, `question:`, or
    `nitpick (non-blocking):`, so that it can be posted as written.
-3. What was verified and how: the checks you and the reviewers ran, with
-   their results.
+3. What was verified and how: the checks that were run, with their results.
 4. What was not reviewed or could not be checked.
-5. The reviewers used, each with its lens, the findings dropped during
-   checking, and possible follow-ups outside the purpose.
+5. The lenses you used, and for each separate reviewer its lens and the
+   condition that called for it; the findings dropped during checking; and
+   possible follow-ups outside the purpose.
 
 Keep the report short enough to read in one pass: findings first, no account
 of how the review went.
+
+## Sources
+
+Read [references/sources.md](references/sources.md) for the guidance and the
+studies behind the conditions for adding a reviewer, with their limits, before
+changing them.

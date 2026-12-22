@@ -1,6 +1,6 @@
 ---
 name: refute-claims-before-posting
-description: Have an independent agent try to disprove the factual claims in a drafted review comment, thread reply, or status update before it is posted, then drop or reword what does not survive. Use for the few drafts where a wrong claim is costly, such as a blocking comment, a verdict, a reply that tells a person their comment is not valid, or a claim that no command could reproduce, that depends on code outside the diff, or that says something is absent. It checks text that is already drafted; it does not look for new issues and it posts nothing.
+description: Settle the factual claims in a drafted review comment, thread reply, or status update before it is posted, then drop or reword what does not survive. Commands settle most claims; one independent agent tries to disprove only what stays open in a draft where a wrong claim is costly. Use for a blocking comment, a verdict, a reply that tells a person their comment is not valid, or a finding that readers of an update will act on. It checks text that is already drafted; it does not look for new issues and it posts nothing.
 ---
 
 # Refute Claims Before Posting
@@ -11,8 +11,9 @@ that collected the evidence and wrote the draft tends to accept its own
 reasoning. Writing the draft also adds text that the earlier check of the
 finding never covered: a scenario, a statement about earlier behavior, a
 proposed fix, a `blocking` label, a line number. So before a draft that
-carries risk is posted, give it to a reader that has only the text and the
-code, and whose task is to prove the text wrong.
+carries risk is posted, settle each claim in its text with a command. When a
+claim that matters stays open, give the draft to a reader that has only the
+text and the code, and whose task is to prove the text wrong.
 
 This skill checks text that is already drafted. It does not look for new
 problems, it posts nothing, and it changes no one's authority to post or
@@ -24,7 +25,8 @@ skill.
 A claim is each statement in the draft that could be false: what the code
 does, where, for which input, with what consequence, and what a proposed fix
 would do. A label such as `blocking` is a judgement that no command settles.
-A refuter weighs the label, and only for a draft that reaches step 3 below.
+You weigh the label against the definition the calling skill or the project
+uses, and a refuter weighs it for a draft that reaches step 3 below.
 
 For every draft that makes a claim in this table, settle that claim as the
 table says, before the decision in the next section:
@@ -40,61 +42,77 @@ table says, before the decision in the next section:
 When the command contradicts a claim, first make the claim true when you are
 authorized to take the action that does so, for example pushing the commit or
 running the tests, and run the command again. Otherwise remove the claim, and
-do not soften it into "should be" or "I believe". When the draft depended on the removed claim,
-drop the draft, or rewrite it as a question when the concern is still worth
-asking.
+do not soften it into "should be" or "I believe". When the draft depended on
+the removed claim, drop the draft, or rewrite it as a question when the
+concern is still worth asking.
 
-For any other claim that would send a draft to a refuter under step 3, run a
-command instead when one command settles the claim. One search does not
-settle a claim that something is absent. A claim settled under this section,
-by the table or by another command, counts as reproduced in step 2 below.
+Settle every other claim in a draft that carries weight the same way, with
+the evidence that fits it:
+
+- **what the code does**: a test or a run that shows it. A quoted line settles
+  what the code says, not what it does with a given input;
+- **how the code behaved before the change**: the same test or run on the base
+  branch;
+- **how a library or an external API behaves**: the documentation or the
+  source of the installed version, or a run against it;
+- **that something is absent**: searches that cover the whole repository,
+  including dynamic dispatch, generated code, and configuration. One search
+  does not settle it;
+- **what a separate reviewer already found**: the reviewer reached it without
+  being told to look for it, and the evidence it cites, which you opened,
+  shows what the text says. It has then had its independent check. What the
+  draft adds to that finding still needs settling.
+
+A command that shows the behavior is stronger evidence than the agreement of
+another agent, so do not start an agent for a claim that you can settle
+yourself.
 
 ## Decide which drafts need a refuter
 
-Most drafts need no refuter. Each refuter is one agent run, so start one
-where a wrong claim costs a person time or trust. Decide for each draft, in this
-order, and stop at the first step that applies:
+Most rounds need no refuter. A refuter is a full agent run, so it is for a
+claim that you could not settle in a draft where a wrong claim costs a person
+time or trust. Decide for each draft, in this order, and stop at the first
+step that applies:
 
 1. **Skip** a draft that asserts nothing about how the code or the system
    behaves: a question, praise, a nitpick, or a preference. Naming the line
    or the symbol it is about is not such an assertion. The content decides,
    not the label: a question that states how the code behaves asserts it.
-2. **Skip** a draft when every claim in it was reproduced in this session, at
-   the commit the draft is about, by a command whose output you have. List
-   the claims to confirm this; "the finding was checked" does not cover a
-   scenario, a consequence, or a fix that was added while drafting. This
-   step also applies to a blocking draft and to a reply that tells a person
-   their comment is not valid.
-3. **Refute** a draft when one of these holds:
-   - it is labelled blocking, or a verdict depends on it, such as an approval
-     or a request for changes;
-   - it tells a person that their comment is not valid;
-   - no command can reproduce a claim about behavior, for example because
-     the code must not be run, as on a pull request from a fork. A claim
-     that you could have run and did not run does not count;
-   - a claim depends on code outside the diff, on how a third-party library
-     or an external API behaves, or on how the code behaved before the
-     change;
-   - it claims that something is absent: "never called", "no test covers
-     this", "nothing else uses it".
-4. **Skip** every other draft: the checks the calling skill already made are
-   enough. A non-blocking comment about code that is fully visible in the
-   diff ends here.
+2. **Skip** a draft when you settled every claim in it in this session, at
+   the commit the draft is about, with evidence you can point to. List the
+   claims to confirm this; "the finding was checked" does not cover a
+   scenario, a consequence, or a fix that was added while drafting. This step
+   also applies to a blocking draft and to a reply that tells a person their
+   comment is not valid.
+3. **Refute** a draft when both of these hold:
+   - a wrong claim in it is costly: it is labelled blocking, a verdict such
+     as an approval or a request for changes depends on it, it tells a person
+     that their comment is not valid, or it is a finding in an update whose
+     readers will act on it;
+   - a claim it depends on is still open after the section above, for example
+     because the code must not be run, as on a pull request from a fork, or
+     because the behavior belongs to a system you cannot reach. A claim that
+     you could have settled and did not is not open: settle it.
+4. **Skip** every other draft, and do not post its open claims as facts: say
+   in the text how the claim was checked, for example "checked by reading",
+   rewrite the draft as a question, or remove the claim.
 
-When more than five drafts in one review reach step 3, the review depends on
-claims that nobody reproduced. Reproduce what a command can settle, apply
-step 2 again, and refute what remains.
+When more than five drafts in one round reach step 3, the review depends on
+claims that nobody settled. Settle what you can, turn into questions what does
+not need to block, and refute what remains.
 
 ## Brief the refuter
 
-Start one refuter for each draft that step 3 selected, all at the same time,
-each in a fresh context. A refuter knows only what its brief says. Give it:
+Start one refuter, in a fresh context, for all the drafts of the round that
+step 3 selected. Start more than one only when the drafts are about different
+repositories, or when the user asks for it. A refuter knows only what its
+brief says. Give it:
 
-- the exact text of the draft, and where it will be posted: the pull request
+- the exact text of each draft, and where it will be posted: the pull request
   or thread, the path, the line, and the side of the diff;
 - the head commit, the base branch, and the repository path;
 - the task: try to prove each factual claim in the text wrong, using the
-  kinds of claim in the next section;
+  kinds of claim in the next section, and judge each draft on its own;
 - the limits: read and run checks only, change no file, post nothing, and
   report to you alone. When the code must not be run, say so; the refuter
   then follows a concrete input through the code by reading;
@@ -105,7 +123,7 @@ each in a fresh context. A refuter knows only what its brief says. Give it:
   that the refuter does not invent a fault in order to have one to report;
 - what to return, as described under "What the refuter returns".
 
-Leave out your reasoning, your evidence, your confidence, the reviewers'
+Leave out your reasoning, your evidence, your confidence, any reviewer's
 reports, and the conversation. A refuter that is handed the argument tends to
 follow it, and then its agreement adds nothing.
 
@@ -154,9 +172,8 @@ cites before you act on a `refuted`.
 | `could not check` | Remove a `blocking` label that rests on a claim nobody could check. Rewrite the draft as a question, or say in it how the claim was checked, for example "checked by reading". |
 | You and the refuter still disagree after you have read its evidence | With a human present, show both positions and let the human decide. Without one, rewrite the concern as a question without a `blocking` label. |
 
-Refute a rewritten draft again only when the rewrite adds a claim, and only
-once. A rewrite that removes claims or turns the draft into a question needs
-no second pass.
+When a rewrite adds a claim, settle that claim yourself with a command, and
+remove it when you cannot. A rewritten draft needs no second refuter.
 
 ## With a human who approves each comment
 
@@ -175,12 +192,13 @@ as a refuter would. Say in the report that the pass was not independent.
 
 Tell the caller, in a few lines:
 
-- which drafts went to a refuter, which were skipped and under which step,
-  and which claims a command settled;
+- which claims a command settled, and which drafts went to a refuter, each
+  with the claim that stayed open;
 - for each refuted draft, the claim, the evidence, and what happened to the
   draft: left unchanged, reworded, turned into a question, or dropped;
 - claims that nobody could check;
-- whether the refuter was a separate agent, and on which model.
+- when there was a refuter, whether it was a separate agent, and on which
+  model.
 
 ## Sources
 

@@ -39,7 +39,7 @@ For each repo, fetch merged PRs in the date range:
 gh pr list --repo {ORG}/{REPO} --state merged --search "merged:>{SINCE_DATE}" --json number,title,mergedAt,author,body --limit 100
 ```
 
-Use subagents to parallelize across repos for speed.
+Run these queries from the shell for a few repositories at a time, and write each repository's result to its own file so that the outputs do not mix. They need no subagents.
 
 ### 4. Check Production Deployment Status
 

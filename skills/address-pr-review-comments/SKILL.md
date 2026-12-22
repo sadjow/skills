@@ -83,10 +83,10 @@ mistake. A reviewer's request that matches the project's conventions is valid
 even when it is a preference.
 
 Before you reply "Not valid" to a person, apply
-`$refute-claims-before-posting` to the reply when it is available: a separate
-agent then tries to disprove the evidence in it. Without that skill,
-reproduce the contradicting evidence with a command at the current head
-before you reply.
+`$refute-claims-before-posting` to the reply when it is available: it settles
+the evidence with commands, and has a separate agent try to disprove only a
+claim that stays open. Without that skill, reproduce the contradicting
+evidence with a command at the current head before you reply.
 
 Show the triage before changing code when the scope is analyze, or when any
 item needs a decision. Use one table row per thread with a link to it, the

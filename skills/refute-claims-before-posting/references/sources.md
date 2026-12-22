@@ -1,8 +1,9 @@
 # Sources
 
-Checked 2026-11-17. Each quotation below was read on the linked page on that
-date. A row marked "judgement" is this skill's own rule and has no study
-behind it.
+Checked 2026-11-17, except the section "Why commands come first and most
+drafts need no agent", which was checked 2026-12-22. Each quotation below was
+read on the linked page on the date of its section. A row marked "judgement"
+is this skill's own rule and has no study behind it.
 
 ## What a wrong review comment looks like
 
@@ -32,12 +33,26 @@ tells reviewers not to flag "Potential issues that depend on specific inputs
 or state". These are the claims named "introduced by this change",
 "behavior", and "reachability" in this skill.
 
+## Why commands come first and most drafts need no agent
+
+| Rule | Source says | Source |
+| --- | --- | --- |
+| Settle a claim with a command before asking an agent | "ten dedicated reviewers unanimously endorsed a non-existent Bleichenbacher padding oracle in OpenSSL's CMS module; it was killed only by a single empirical test, motivating the mandatory empirical gate." | [Refute-or-Promote](https://arxiv.org/abs/2604.19049), abstract |
+| Do not start an agent for a claim you can settle yourself | "Do not delegate work you can finish yourself in a handful of tool calls, and do not use subagents to verify or double-check your own work. If one subagent can complete the task, use one rather than several, and keep spawn counts low." | [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5#controlling-subagent-spawning), sample prompt |
+| Keep a separate agent for the claim that stays open | "A fresh reviewer does help, because it hasn't seen your reasoning" | [Claude Code best practices](https://code.claude.com/docs/en/best-practices) |
+| Accept "every claim holds" as a result | "A reviewer that's asked to find problems will always find *something*." | The same page |
+
+Limits: the first source is about finding security defects, and only its
+abstract was read. The second is advice for one model; it does not say that a
+separate check never helps, which is why step 3 keeps one for a costly claim
+that no command settles.
+
 ## Why a separate agent checks, and why it starts from the text alone
 
 | Rule | Source says | Source |
 | --- | --- | --- |
 | Check candidate comments in a separate step before posting | "a verification step checks the candidate findings against the code and filters out false positives." | [Claude Code documentation, Code Review](https://code.claude.com/docs/en/code-review) |
-| One checker for each comment, started together | "For each issue found in the previous step by agents 3 and 4, launch parallel subagents to validate the issue." Issues that are not validated are filtered out. | Anthropic's code-review plugin, linked above |
+| One refuter for all the drafts of a round | Judgement, in line with "use one rather than several" above. Anthropic's code-review plugin, linked above, chooses otherwise: "For each issue found in the previous step by agents 3 and 4, launch parallel subagents to validate the issue." It checks raw findings, while this skill checks only the drafts whose claims are still open. | |
 | Do not let the author be its own only checker | "Verifier models are biased toward accepting incorrect solutions when performing self-verification or intra-family verification." | [When Does Verification Pay Off?](https://arxiv.org/abs/2512.02304) (version 2) |
 | Prefer a refuter from a different model family | "verification across model families is more effective than either self-verification or verification within the same family". The paper's checklist says: "Prefer verifiers that \"think differently\" from the solver." | The same paper |
 | Check a proposed fix as its own claim | "Never post a committable suggestion UNLESS committing the suggestion fixes the issue entirely." | Anthropic's code-review plugin, linked above |
@@ -65,10 +80,11 @@ places on its reader.
 
 ## Rules that are judgement
 
-- The conditions under "Decide which drafts need a refuter". They choose the
-  drafts where a wrong claim costs most (a blocking label, a verdict, a
-  contradiction of a person) and the claims that reading alone verifies
-  worst (other files, versions, earlier behavior, absence).
+- The two conditions of step 3 under "Decide which drafts need a refuter".
+  They choose the drafts where a wrong claim costs most (a blocking label, a
+  verdict, a contradiction of a person, a finding people act on), and among
+  those only the ones with a claim that the author could not settle.
 - "More than five" as the signal that a review leans on claims nobody
-  reproduced.
-- One second pass at most for a rewritten draft.
+  settled.
+- One agent per claim: no refuter for a claim that a separate reviewer
+  already reached on its own, and no second refuter for a rewritten draft.
