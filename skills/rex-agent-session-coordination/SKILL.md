@@ -47,7 +47,7 @@ mkdir -p "$state_dir" && chmod 700 "$state_dir"
 - **`delegations.md`** has one row for each brief: the brief ID, the session's label, session ID, and block ID, the agent command, the worktree, the outcome in a few words, and the state. The states are `waiting`, `blocked`, `reported`, `checked`, and `closed`.
 - **`approvals-queue.md`** is described under "Keep one approvals queue".
 
-Only the coordinator writes these files, in the turn that changes a row or an entry. Read both at the start of each pass and after a history summary. Briefs, session records, and reports stay in the handoff skill's directory, named by brief ID.
+Only the coordinator writes these files, in the turn that changes a row or an entry. Take each time that you write in them from a read in that turn: of the clock, such as `date -u`, or of the source that recorded the event, such as a report file's modification time. Never write a time from memory; write a time that you could not read with "about" in front of it. Read both at the start of each pass and after a history summary. Briefs, session records, and reports stay in the handoff skill's directory, named by brief ID.
 
 ## Read the usage limits before you start sessions
 
@@ -105,7 +105,7 @@ The waiting scripts cover the delegate sessions. When the user asks for a recurr
 
 ## Check each report's deciding claims
 
-A deciding claim is one that an action or a recommendation rests on. Send each report's deciding claims and their sources, without the report's conclusion, to one checker that did not write the report: another session or a subagent. Ask the reporting session for evidence that is missing. When two reports disagree, attribute both claims and send the disagreement to the later report's checker. An action that rests on a deciding claim waits for the check: when the user approves an entry before its check returns, record the user's words in the entry, say that the relay waits for the check, and relay the approval after the check confirms the claims. When you relay a claim, say its source, and whether it was checked and by whom.
+A deciding claim is one that an action or a recommendation rests on. Send each report's deciding claims and their sources, without the report's conclusion, to one checker that did not write the report: another session or a subagent. Take each checker's task from [references/checker-brief.md](references/checker-brief.md), and change it only as that file says for a subagent's prompt and for a session's brief. Ask the reporting session for evidence that is missing. When two reports disagree, attribute both claims and send the disagreement to the later report's checker. An action that rests on a deciding claim waits for the check: when the user approves an entry before its check returns, record the user's words in the entry, say that the relay waits for the check, and relay the approval after the check confirms the claims. When you relay a claim, say its source, and whether it was checked and by whom.
 
 Relay customer personal data only as a record ID and a link. Never relay or quote a secret: report the incident and recommend rotation.
 
@@ -133,7 +133,7 @@ When a report calls an entry's draft, deciding fact, target, or scope into quest
 
 ## Close sessions on the user's yes
 
-`rex kill` ends every program in a session and discards its screen. Propose closing a session as a queue entry when its last report was relayed, no follow-up or queue entry names it, its status is not `working`, and its report says that its worktree holds no uncommitted and no unpushed work. Close it after the user's yes, then set its rows to `closed`. Never close the coordinator's own session or a session that `delegations.md` does not list.
+`rex kill` ends every program in a session and discards its screen. Propose closing a session as a queue entry when its last report was relayed, no follow-up or queue entry names it, its status is not `working`, and its last report ends with "Closing this session loses no work", the line that its rules ask for under "Closing state". Send no separate brief to ask for that state. When the report lists what closing would lose, propose closing only after each listed item is pushed, saved, or stopped, or after the user accepts its loss. Close it after the user's yes, then set its rows to `closed`. Never close the coordinator's own session or a session that `delegations.md` does not list.
 
 ## Report
 
