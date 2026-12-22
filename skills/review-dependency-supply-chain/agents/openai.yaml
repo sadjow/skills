@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Dependency Supply Chain"
+  short_description: "Check that a dependency update is the genuine, untampered release"
+  default_prompt: "Use $review-dependency-supply-chain to check that each package version this update adds is the genuine release and carries no malicious change."
