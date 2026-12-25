@@ -1,0 +1,9 @@
+{
+  "name": "clients",
+  "private": true,
+  "dependencies": {
+    "@anthropic-ai/claude-code": "2.1.354",
+    "@openai/codex": "0.179.0",
+    "skills": "1.12.2"
+  }
+}

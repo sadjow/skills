@@ -24,6 +24,9 @@ The installer uses npm to run the existing CLI. This collection does not require
 a separately published npm package. You can also copy an individual skill folder
 into your agent's skill directory. Reload the agent if needed for discovery.
 
+For groups of related skills, see [optional plugins for Codex and Claude](docs/plugins.md).
+Keep one installation of each skill per profile to avoid duplicate suggestions.
+
 ## Collection
 
 ### UI and product design

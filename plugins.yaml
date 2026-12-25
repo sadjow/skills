@@ -1,0 +1,27 @@
+name: sadjow-plugins
+source: sadjow/skills
+description: Optional workflows for development, communication and web quality.
+plugins:
+  personal-context:
+    description: Resume a session or understand a pull request at a high level.
+    skills:
+      next-step: { mode: auto }
+      explain-pr-at-high-level: { mode: auto, references: [sources] }
+  personal-writing:
+    description: Ask explicitly for feedback on wording, explanations or leadership communication.
+    skills:
+      make-wording-precise: { mode: manual, references: [sources] }
+      explain-and-present: { mode: manual, references: [evidence, media, structures] }
+      communicate-as-servant-leader: { mode: manual, references: [examples, sources] }
+  web-quality:
+    description: Build and test accessible interfaces that stay usable during asynchronous updates.
+    skills:
+      accessible-web-interactions:
+        mode: auto
+        references: [keyboard-focus-and-overlays, reflow-motion-and-evidence, semantics-and-status]
+      web-interaction-resilience:
+        mode: auto
+        references: [durable-mutations, responsive-and-accessible-ui, temporal-interaction-contract]
+      playwright-reactive-ux-testing:
+        mode: auto
+        references: [evidence-and-flake-diagnostics, execution-topology-and-data-isolation, gesture-and-connection-testing, reactive-state-matrix]
