@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Workstream Coordination"
+  short_description: "Coordinate a project's workstreams from one conversation"
+  default_prompt: "Use $project-workstream-coordination to coordinate this project's workstreams and tell me where each one stands."

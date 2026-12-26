@@ -3,9 +3,10 @@ source: sadjow/skills
 description: Optional workflows for development, communication and web quality.
 plugins:
   personal-context:
-    description: Resume a session or understand a pull request at a high level.
+    description: Resume a session, coordinate a project's workstreams or understand a pull request at a high level.
     skills:
       next-step: { mode: auto }
+      project-workstream-coordination: { mode: auto, references: [messages, situations, t3-code] }
       explain-pr-at-high-level: { mode: auto, references: [sources] }
   personal-writing:
     description: Ask explicitly for feedback on wording, explanations or leadership communication.

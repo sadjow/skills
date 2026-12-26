@@ -8,7 +8,7 @@ The marketplace name is `sadjow-plugins`. Use that name after `@` in the CLI.
 
 | Plugin | When to install it | Invocation |
 | --- | --- | --- |
-| `personal-context` | Resume work or get an overview of a pull request | Automatic or explicit |
+| `personal-context` | Resume work, coordinate a project's workstreams or get an overview of a pull request | Automatic or explicit |
 | `personal-writing` | Request a wording, explanation or feedback review | Explicit in Codex CLI and Claude Code |
 | `web-quality` | Work on accessibility, asynchronous interactions and Playwright regressions | Automatic or explicit |
 

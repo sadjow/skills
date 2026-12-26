@@ -93,6 +93,7 @@ Keep one installation of each skill per profile to avoid duplicate suggestions.
 - [hand-off-to-new-rex-session](skills/hand-off-to-new-rex-session/SKILL.md)
 - [rex-agent-session-coordination](skills/rex-agent-session-coordination/SKILL.md)
 - [next-step](skills/next-step/SKILL.md)
+- [project-workstream-coordination](skills/project-workstream-coordination/SKILL.md)
 
 The focused interaction and LiveView skills can be installed separately from the
 broader design and framework skills. Choose the narrowest workflow that fits the
@@ -129,6 +130,7 @@ task; installing every overlapping skill is optional.
 | Where a work session stands and what to do next | `next-step` | `explain-and-present` when the answer needs a longer briefing |
 | Move work into a new Rex terminal session that runs a coding agent you choose, started with a brief, or delegate one task to such a session and receive its report | `hand-off-to-new-rex-session` | `rex-agent-session-coordination` for several delegated sessions; `rex-project-services` for the project's servers and workers |
 | Coordinate several Rex sessions that each run a coding agent, with one queue of actions that wait for your approval | `rex-agent-session-coordination` | `hand-off-to-new-rex-session` to start each session and receive its report |
+| Coordinate several workstreams of one project across conversations, agents, or machines, with instructions and results passed in both directions | `project-workstream-coordination` | `next-step` for one session; `rex-agent-session-coordination` when the workstreams are Rex sessions that report in files |
 | Agent harness maintenance | `improve-project-agent-harness` | `evolve-agent-harness` when retaining a lesson from concrete feedback |
 | Name, rename, or split a skill | `name-agent-skills` | `skill-creator` for the rest of the skill; `upgrade-agent-skills` for a collection audit or migration |
 | Create or refine one skill | `skill-creator` | `agent-skill-content-research` for domain knowledge gaps |
